@@ -140,6 +140,7 @@ pub(crate) fn desugar_command(
             vec![NCommand::PrintFunction(span, symbol, size, file, mode)]
         }
         Command::PrintSize(span, symbol) => vec![NCommand::PrintSize(span, symbol)],
+        Command::PrintEClassId(span, expr) => vec![NCommand::PrintEClassId(span, expr)],
         Command::Output { span, file, exprs } => {
             vec![NCommand::Output { span, file, exprs }]
         }

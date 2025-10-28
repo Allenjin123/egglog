@@ -557,6 +557,13 @@ impl Parser {
                 )],
                 _ => return error!(span, "usage: (print-size <table name>?)"),
             },
+            "print-eclass-id" => match tail {
+                [e] => vec![Command::PrintEClassId(
+                    span,
+                    self.parse_expr(e)?,
+                )],
+                _ => return error!(span, "usage: (print-eclass-id <expr>)"),
+            },
             "input" => match tail {
                 [name, file] => vec![Command::Input {
                     span,

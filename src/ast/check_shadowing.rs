@@ -48,6 +48,7 @@ impl Names {
             ResolvedNCommand::PrintOverallStatistics => Ok(()),
             ResolvedNCommand::PrintFunction(..) => Ok(()),
             ResolvedNCommand::PrintSize(..) => Ok(()),
+            ResolvedNCommand::PrintEClassId(..) => Ok(()),
             ResolvedNCommand::Input { .. } => Ok(()),
             ResolvedNCommand::Output { .. } => Ok(()),
             ResolvedNCommand::Push(..) => Ok(()),

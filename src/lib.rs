@@ -1217,6 +1217,14 @@ impl EGraph {
                 })?;
                 return Ok(Some(res));
             }
+            ResolvedNCommand::PrintEClassId(span, expr) => {
+                let value = self.eval_resolved_expr(span.clone(), &expr)?;
+                let sort = expr.output_type();
+                let class_id = self.value_to_class_id(&sort, value);
+                println!("{}", class_id);
+                log::info!("Printed e-class ID: {}", class_id);
+                return Ok(None);
+            }
             ResolvedNCommand::Fail(span, c) => {
                 let result = self.run_command(*c);
                 if let Err(e) = result {

@@ -72,6 +72,7 @@ where
         PrintFunctionMode,
     ),
     PrintSize(Span, Option<String>),
+    PrintEClassId(Span, GenericExpr<Head, Leaf>),
     Output {
         span: Span,
         file: String,
@@ -140,6 +141,9 @@ where
             GenericNCommand::PrintSize(span, name) => {
                 GenericCommand::PrintSize(span.clone(), name.clone())
             }
+            GenericNCommand::PrintEClassId(span, expr) => {
+                GenericCommand::PrintEClassId(span.clone(), expr.clone())
+            }
             GenericNCommand::Output { span, file, exprs } => GenericCommand::Output {
                 span: span.clone(),
                 file: file.to_string(),
@@ -193,6 +197,9 @@ where
                 GenericNCommand::PrintFunction(span, name, n, file, mode)
             }
             GenericNCommand::PrintSize(span, name) => GenericNCommand::PrintSize(span, name),
+            GenericNCommand::PrintEClassId(span, expr) => {
+                GenericNCommand::PrintEClassId(span, f(expr))
+            }
             GenericNCommand::Output { span, file, exprs } => GenericNCommand::Output {
                 span,
                 file,
@@ -628,6 +635,8 @@ where
     ),
     /// Print out the number of rows in a function or all functions.
     PrintSize(Span, Option<String>),
+    /// Print the e-class ID of an expression.
+    PrintEClassId(Span, GenericExpr<Head, Leaf>),
     /// Input a CSV file directly into a function.
     Input {
         span: Span,
@@ -749,6 +758,9 @@ where
             }
             GenericCommand::PrintSize(_span, name) => {
                 write!(f, "(print-size {})", ListDisplay(name, " "))
+            }
+            GenericCommand::PrintEClassId(_span, expr) => {
+                write!(f, "(print-eclass-id {})", expr)
             }
             GenericCommand::Input {
                 span: _,

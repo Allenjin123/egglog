@@ -239,6 +239,11 @@ impl EGraph {
                 // Should probably also resolve the function symbol here
                 ResolvedNCommand::PrintSize(span.clone(), n.clone())
             }
+            NCommand::PrintEClassId(span, expr) => {
+                let res_expr = self.type_info
+                    .typecheck_expr(symbol_gen, expr, &Default::default())?;
+                ResolvedNCommand::PrintEClassId(span.clone(), res_expr)
+            }
             NCommand::Output { span, file, exprs } => {
                 let exprs = exprs
                     .iter()
